@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafafa;--fg:#111;--muted:#666;--rule:rgba(0,0,0,.1);--card:#fff;--accent:#4f46e5;--accent-fg:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#f2f2f2;--muted:#b3b3b3;--rule:rgba(255,255,255,.12);--card:#1e1e1e;--accent:#8b85ff;--accent-fg:#0b0a24}body{-webkit-font-smoothing:antialiased}}
+:root{--dot:rgba(0,0,0,.13);--bg:#fafafa;--fg:#111;--muted:#666;--rule:rgba(0,0,0,.1);--card:#fff;--accent:#4f46e5;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#f2f2f2;--muted:#b3b3b3;--rule:rgba(255,255,255,.12);--dot:rgba(255,255,255,.11);--card:#1e1e1e;--accent:#8b85ff;--accent-fg:#0b0a24}body{-webkit-font-smoothing:antialiased}}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter Tight',ui-sans-serif,-apple-system,'Helvetica Neue',sans-serif;font-weight:300;font-size:18px;line-height:1.45}
 h2::before{content:'§\2009';color:var(--muted);font-weight:300}
 .plus li::before{content:'+\2009';color:var(--muted)}
@@ -20,12 +20,13 @@ a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:.15em;t
 code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.8em}
 .name-track{animation:name-slide 24s linear infinite}
 @keyframes name-slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.page{background-image:radial-gradient(circle,var(--dot) 1px,transparent 1.5px);background-size:22px 22px;background-position:-11px -11px}
 @media (prefers-reduced-motion:reduce){.name-track{animation:none}}
 @media (max-width:40rem){.page{padding:56px 24px 72px!important}.name-marquee{margin-top:0!important;margin-bottom:36px!important}.hero-title{font-size:30px!important;line-height:1.12!important;letter-spacing:-0.03em!important}.hero-title br{display:none}.hero-sub{margin-top:20px!important;font-size:17px;line-height:1.55}.hero-actions{margin-top:32px!important;gap:12px!important}.hero-actions a{flex:1 1 0;justify-content:center}.hero-note{margin-top:28px!important;font-size:15px!important}}
 </style>
 </head>
 <body>
-<div class="page" style="background: var(--bg); color: var(--fg); padding: 96px 24px; box-sizing: border-box; overflow-x: clip">
+<div class="page" style="background-color: var(--bg); color: var(--fg); padding: 96px 24px; box-sizing: border-box; overflow-x: clip">
 <main style="width: 100%; max-width: 68rem; margin: 0 auto">
 
 <div class="name-marquee" style="margin: 0 calc(50% - 50vw) 56px; overflow: hidden; white-space: nowrap">
