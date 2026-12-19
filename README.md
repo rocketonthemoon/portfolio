@@ -4,9 +4,7 @@ The personal website of Abdul Salam: DevSecOps, infrastructure and security.
 
 Plain static HTML and CSS, with no build step.
 
-- `index.html`: home page (about, projects, tools, education, contact)
-- `weft.html`: project page for [weft](https://github.com/rocketonthemoon/weft)
-- `assets/`: screenshots used on the weft page
+Everything is in `index.html`: about, projects, tools, education and contact.
 
 ## Run locally
 
