@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>weft — Design in real HTML and CSS with your AI agent</title>
+<meta name="description" content="weft — a self-hosted HTML/CSS design canvas with a built-in MCP server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--fg:#111;--muted:#666;--rule:rgba(0,0,0,.1);--card:#fff;--accent:#4f46e5;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#f2f2f2;--muted:#b3b3b3;--rule:rgba(255,255,255,.12);--card:#1e1e1e;--accent:#8b85ff;--accent-fg:#0b0a24}body{-webkit-font-smoothing:antialiased}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter Tight',ui-sans-serif,-apple-system,'Helvetica Neue',sans-serif;font-weight:300;font-size:18px;line-height:1.45}
+h2::before{content:'§\2009';color:var(--muted);font-weight:300}
+.plus li::before{content:'+\2009';color:var(--muted)}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:.15em;text-decoration-thickness:1px}a:hover{text-decoration-color:currentColor}
+.pill-btn{transition:opacity 140ms cubic-bezier(.23,1,.32,1),transform 140ms cubic-bezier(.23,1,.32,1)}.pill-btn:hover{opacity:.86}.pill-btn:active{transform:scale(.97)}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.82em}
+</style>
+</head>
+<body>
+<div style="background: var(--bg); color: var(--fg); padding: 96px 24px; box-sizing: border-box">
+<main style="width: 100%; max-width: 68rem; margin: 0 auto">
+
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: 24px; font-size: 16px; color: var(--muted); text-decoration: none">← Abdul Salam · Projects</a>
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 48px">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="color: var(--fg)"><rect x="1" y="1" width="38" height="38" rx="11" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".25"></rect><path d="M10 14h20M10 20h20M10 26h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M15 10v20M25 10v20" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"></path></svg>
+<span style="font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.055em">weft</span>
+<span style="margin-left: auto; padding: 4px 16px; border: 1px solid var(--rule); border-radius: 999px; font-size: 14px; font-weight: 400; color: var(--muted)">v0.4 · Apache 2.0</span>
+</div>
+
+<h1 style="margin: 0; max-width: 56rem; font-size: clamp(28px, 4vw, 40px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 250; text-wrap: balance">Design in real HTML and CSS.<br>Your AI agent builds it while you watch.</h1>
+<p style="margin: 16px 0 0; max-width: 40rem; color: var(--muted)">weft is a design canvas that runs on your computer. Connect your agent over MCP, describe a screen, and see each layer arrive. Comment on it, edit it by hand, and export the code.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px">
+<a class="pill-btn" href="https://github.com/rocketonthemoon/weft/releases" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 164px; min-height: 44px; box-sizing: border-box; padding: 10px 18px 10px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: 16px; font-weight: 420; text-decoration: none"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg>Download for Mac</a>
+<a class="pill-btn" href="https://github.com/rocketonthemoon/weft#quickstart" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 10px 18px 10px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); color: var(--fg); font-size: 16px; font-weight: 420; text-decoration: none"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4M12 16h7"></path></svg>Run with Docker</a>
+</div>
+<p style="margin: 24px 0 0; font-size: 16px; color: var(--muted)">Also for Windows and Linux. weft is <a href="https://github.com/rocketonthemoon/weft">open source</a>.</p>
+
+<figure style="margin: 48px 0 0">
+<img loading="lazy" src="assets/weft-studio.png" alt="The weft studio: project tabs, Pages and Layers on the left, the canvas with a selected artboard, and the Design inspector on the right." style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule), 0 12px 40px rgba(0,0,0,.12)">
+<figcaption style="margin-top: 16px; font-size: 14px; font-weight: 380; letter-spacing: .01em; color: var(--muted)">The studio. Each layer on the canvas is a real DOM element, styled by one CSS file.</figcaption>
+</figure>
+
+<section style="margin-top: 96px">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">How it works</h2>
+<ol style="list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 48px 24px">
+<li>
+<div style="border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); padding: 20px; min-height: 148px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px"><code style="color: var(--muted)">$ claude mcp add --transport http weft \</code><code>    http://localhost:3000/mcp</code><code style="color: var(--accent)">✓ weft connected · 30 tools</code></div>
+<h3 style="margin: 16px 0 0; font-size: 18px; font-weight: 400">Connect your agent</h3>
+<p style="margin: 0; max-width: 30rem; color: var(--muted)">Add weft as an MCP server. The Claude Code plugin also adds six weft skills.</p>
+</li>
+<li>
+<div style="border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); padding: 20px; min-height: 148px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 10px"><div style="align-self: flex-end; max-width: 85%; padding: 10px 14px; border-radius: 14px; background: var(--accent); color: var(--accent-fg); font-size: 15px">Make a pricing page with three plans. Use our Design.md.</div><div style="font-size: 14px; color: var(--muted)">Reading Design.md · palette, type, spacing</div></div>
+<h3 style="margin: 16px 0 0; font-size: 18px; font-weight: 400">Describe the screen</h3>
+<p style="margin: 0; max-width: 30rem; color: var(--muted)">Tell the agent what you want, in your words. A linked Design.md gives it your rules.</p>
+</li>
+<li>
+<div style="border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); padding: 20px; min-height: 148px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 8px; height: 8px; border-radius: 99px; background: var(--accent)"></span>Pricing <span style="margin-left: auto; font-size: 13px; color: var(--muted)">create_artboard</span></div><div style="display: flex; gap: 8px; padding-left: 16px; font-size: 15px">Header <span style="margin-left: auto; font-size: 13px; color: var(--muted)">write_html</span></div><div style="display: flex; gap: 8px; padding-left: 16px; font-size: 15px">Plans <span style="margin-left: auto; font-size: 13px; color: var(--accent)">building…</span></div></div>
+<h3 style="margin: 16px 0 0; font-size: 18px; font-weight: 400">Watch it build</h3>
+<p style="margin: 0; max-width: 30rem; color: var(--muted)">Layers arrive one section at a time. You see the agent's cursor and what it works on.</p>
+</li>
+<li>
+<div style="border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); padding: 20px; min-height: 148px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px"><div style="font-size: 15px">“Make the middle plan stand out.”</div><div style="font-size: 14px; color: var(--muted)">Agent replied · moved the thread to the new layer</div><div style="display: flex; gap: 8px; margin-top: 4px"><span style="padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); font-size: 13px">Checkpoint</span><span style="padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); font-size: 13px">Export JSX</span></div></div>
+<h3 style="margin: 16px 0 0; font-size: 18px; font-weight: 400">Comment, save, export</h3>
+<p style="margin: 0; max-width: 30rem; color: var(--muted)">Pin notes for the agent. Save checkpoints. Export React, HTML or a ZIP with tokens.</p>
+</li>
+</ol>
+</section>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">The design is the code</h2>
+<p style="margin: 0">Most design tools keep vectors. Your agent must guess how to build them again. In weft, each artboard is plain HTML, styled by one root CSS file with your variables and classes.</p>
+<p style="margin: 16px 0 0">There is no handoff step. What you see on the canvas is what you export.</p>
+</section>
+<figure style="margin: 48px 0 0">
+<img loading="lazy" src="assets/weft-theme-shaders.png" alt="The Theme panel with color, radius, spacing, type and motion tokens, next to the WebGL shaders gallery." style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule)">
+<figcaption style="margin-top: 16px; font-size: 14px; font-weight: 380; letter-spacing: .01em; color: var(--muted)">Tokens are CSS variables. Shaders and keyframes live in the same file.</figcaption>
+</figure>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">Comments for your agent</h2>
+<p style="margin: 0">Press C and click a layer to pin a note. The agent reads the thread and replies. Only you can resolve it.</p>
+<p style="margin: 16px 0 0">When the agent rebuilds a layer, the thread moves to the new one. Undo moves it back.</p>
+</section>
+<figure style="margin: 48px 0 0; max-width: 38rem">
+<img loading="lazy" src="assets/weft-comment-thread.png" alt="A comment thread pinned to a layer, with a user note and an agent reply that links to its undo step." style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule)">
+<figcaption style="margin-top: 16px; font-size: 14px; font-weight: 380; letter-spacing: .01em; color: var(--muted)">The agent's reply links to the change it made.</figcaption>
+</figure>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">The agent checks its work</h2>
+<p style="margin: 0">The agent takes screenshots at many widths and examines them. It audits each artboard for overflow, broken images, missing fonts, contrast and small tap targets, then fixes what it finds.</p>
+</section>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">Your rules, in Design.md</h2>
+<p style="margin: 0">Keep a library of Design.md files: palette, type, spacing and taste. Link one to a project, and each agent that connects follows it.</p>
+</section>
+<figure style="margin: 48px 0 0">
+<img loading="lazy" src="assets/weft-design-system.png" alt="The Design System tab: a Design.md library with a live markdown preview and color swatches." style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule)">
+<figcaption style="margin-top: 16px; font-size: 14px; font-weight: 380; letter-spacing: .01em; color: var(--muted)">Export tokens.json in the W3C format for other design tools.</figcaption>
+</figure>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">Export what you need</h2>
+<ul class="plus" style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 4px 24px">
+<li>React JSX</li><li>HTML and CSS</li><li>PNG</li><li>Vector PDF</li><li>WebM video</li><li>ZIP with tokens.css</li><li>tokens.json</li><li>icons.svg sprite</li>
+</ul>
+<p style="margin: 16px 0 0; color: var(--muted)">Repeated parts become one component. Identical styles share one rule.</p>
+</section>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">History is git</h2>
+<p style="margin: 0">Each checkpoint is a commit in the project's own git repository. Push it to any remote. Projects are plain JSON files on your disk, not on our servers.</p>
+</section>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">Run it your way</h2>
+<div style="display: grid; gap: 12px">
+<div style="border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); padding: 16px 20px"><div style="font-size: 14px; color: var(--muted)">Docker or Podman</div><code>docker compose up -d --build</code></div>
+<div style="border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); padding: 16px 20px"><div style="font-size: 14px; color: var(--muted)">Node.js 22.18 or later</div><code>npm ci &amp;&amp; npm start</code></div>
+<div style="border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--rule); padding: 16px 20px"><div style="font-size: 14px; color: var(--muted)">Desktop app</div>.dmg for Mac, .msi for Windows, .deb for Linux</div>
+</div>
+<p style="margin: 16px 0 0; color: var(--muted)">The desktop app needs no Chrome. It renders with the web engine of your system.</p>
+</section>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">Bring your own agent</h2>
+<p style="margin: 0">weft does not include an AI model. Any MCP client can connect. With Claude Code, the plugin adds skills for each job:</p>
+<ul class="plus" style="list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 4px 24px">
+<li>weft-design</li><li>weft-design-system</li><li>weft-vector</li><li>weft-illustrations</li><li>weft-review</li><li>weft-to-code</li>
+</ul>
+</section>
+
+<section style="margin-top: 96px; max-width: 40rem">
+<h2 style="margin: 0 0 16px; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 400">Questions</h2>
+<dl style="margin: 0; display: grid; gap: 24px">
+<div><dt style="font-weight: 400">What does weft cost?</dt><dd style="margin: 4px 0 0; color: var(--muted)">Nothing. weft is open source under the Apache 2.0 license. You pay your agent provider directly.</dd></div>
+<div><dt style="font-weight: 400">Where are my files?</dt><dd style="margin: 4px 0 0; color: var(--muted)">On your computer, as JSON files in one folder. Each project has its own git repository for checkpoints.</dd></div>
+<div><dt style="font-weight: 400">Can I edit by hand?</dt><dd style="margin: 4px 0 0; color: var(--muted)">Yes. Draw frames, shapes, text and vector paths. Use smart guides, boolean operations and the inspector.</dd></div>
+<div><dt style="font-weight: 400">Are the installers signed?</dt><dd style="margin: 4px 0 0; color: var(--muted)">Not yet. macOS and Windows show a warning the first time you open weft.</dd></div>
+</dl>
+</section>
+
+<footer style="margin-top: 96px; font-size: 14px; font-weight: 380; letter-spacing: .01em; color: var(--muted)">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; white-space: nowrap">
+<a href="https://github.com/rocketonthemoon/weft">GitHub</a><a href="https://weftdesign.vercel.app/">Docs</a><a href="https://github.com/rocketonthemoon/weft/releases">Releases</a><a href="https://github.com/rocketonthemoon/weft/blob/main/CONTRIBUTING.md">Contributing</a><a href="https://github.com/rocketonthemoon/weft/blob/main/LICENSE">License</a>
+</div>
+</footer>
+
+</main>
+</div>
+</body>
+</html>
