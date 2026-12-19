@@ -50,6 +50,19 @@ body.is-dragging,body.is-dragging *{-webkit-user-select:none!important;user-sele
 @media (prefers-reduced-motion:reduce){[data-movable],[data-movable].is-dropping,.move-hud{transition:none}}
 
 @media (max-width:40rem){.page{padding:56px 24px 72px!important}.name-marquee{margin-top:0!important;margin-bottom:36px!important}.hero-title{font-size:30px!important;line-height:1.12!important;letter-spacing:-0.03em!important}.hero-title br{display:none}.hero-sub{margin-top:20px!important;font-size:17px;line-height:1.55}.hero-actions{margin-top:32px!important;gap:12px!important}.hero-actions a{flex:1 1 0;justify-content:center}.hero-note{margin-top:28px!important;font-size:15px!important}}
+
+:root{--rw:20px;--ruler-bg:#f1f1f1;--ruler-tick:rgba(0,0,0,.32);--ruler-text:rgba(0,0,0,.5)}
+:root[data-theme=dark]{--ruler-bg:#0f0f0f;--ruler-tick:rgba(255,255,255,.28);--ruler-text:rgba(255,255,255,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--ruler-bg:#0f0f0f;--ruler-tick:rgba(255,255,255,.28);--ruler-text:rgba(255,255,255,.5)}}
+.ruler{position:fixed;z-index:40;pointer-events:none;background:var(--ruler-bg)}
+.ruler-x{top:0;left:var(--rw);right:0;height:var(--rw);box-shadow:inset 0 -1px 0 var(--rule)}
+.ruler-y{top:var(--rw);left:0;bottom:0;width:var(--rw);box-shadow:inset -1px 0 0 var(--rule)}
+.ruler-corner{top:0;left:0;width:var(--rw);height:var(--rw);box-shadow:inset -1px -1px 0 var(--rule)}
+.ruler canvas{display:block;width:100%;height:100%}
+.page{padding-left:calc(var(--rw) + 24px)!important}
+.theme-toggle{top:calc(var(--rw) + 14px)!important}
+@media (max-width:40rem){:root{--rw:16px}.page{padding-left:calc(var(--rw) + 20px)!important;padding-right:20px!important}}
+@media print{.ruler{display:none}}
 </style>
 </head>
 <body>
@@ -63,6 +76,57 @@ function label(){b.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch
 label();
 b.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}label()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){var t;try{t=localStorage.getItem('theme')}catch(_){}if(!t){root.dataset.theme=e.matches?'dark':'light';label()}});
+})();
+</script>
+<div class="ruler ruler-corner" aria-hidden="true"></div>
+<div class="ruler ruler-x" aria-hidden="true"><canvas id="ruler-x"></canvas></div>
+<div class="ruler ruler-y" aria-hidden="true"><canvas id="ruler-y"></canvas></div>
+<script>
+// Design-tool rulers along the top and left edge. They follow scrolling,
+// mark the pointer, and highlight whatever is being dragged.
+(function(){
+var cx=document.getElementById('ruler-x'),cy=document.getElementById('ruler-y'),box=null,ptr=null,queued=false;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function size(c){var r=c.getBoundingClientRect(),d=devicePixelRatio||1;
+  if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}
+  var g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);return{g:g,w:r.width,h:r.height}}
+// draw one ruler along its length; start = the coordinate shown at its first pixel
+function ruler(c,start,len,thick,vertical,band,mark){
+  var g=c.g,tick=css('--ruler-tick'),text=css('--ruler-text'),acc=css('--accent');
+  g.font='500 9px "JetBrains Mono",ui-monospace,monospace';g.textBaseline='top';
+  function at(p,a,b){if(vertical)g.fillRect(thick-b,p,b-a,1);else g.fillRect(p,thick-b,1,b-a)}
+  if(band){g.fillStyle=acc;g.globalAlpha=.16;var a=band[0]-start,b=band[1]-start;
+    if(vertical)g.fillRect(0,a,thick,b-a);else g.fillRect(a,0,b-a,thick);g.globalAlpha=1}
+  g.fillStyle=tick;
+  var first=Math.floor(start/10)*10;
+  for(var v=first;v<=start+len;v+=10){
+    var p=Math.round(v-start);if(p<0)continue;
+    var big=v%100===0,mid=v%50===0;
+    at(p,0,big?thick:mid?thick*.45:thick*.25);
+    if(big){g.save();g.fillStyle=text;
+      if(vertical){g.translate(3,p+3);g.rotate(Math.PI/2);g.fillText(String(v),0,-thick+4)}
+      else g.fillText(String(v),p+3,3);
+      g.restore()}
+  }
+  g.fillStyle=acc;
+  if(band){at(Math.round(band[0]-start),0,thick);at(Math.round(band[1]-start),0,thick)}
+  if(mark!=null){var m=Math.round(mark-start);at(m,0,thick)}
+}
+function draw(){queued=false;
+  var rw=parseFloat(css('--rw'))||20,X=size(cx),Y=size(cy);
+  // horizontal: 0 at the page's left edge (right of the left ruler); vertical: 0 at the top of the document
+  ruler(X,scrollX,X.w,X.h,false,box&&[box.l-rw,box.r-rw],ptr&&ptr.x-rw+scrollX);
+  ruler(Y,scrollY+rw,Y.h,Y.w,true,box&&[box.t,box.b],ptr&&ptr.y+scrollY);
+}
+function req(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){ptr={x:e.clientX,y:e.clientY};req()}},{passive:true});
+document.addEventListener('pointerleave',function(){ptr=null;req()});
+addEventListener('movebox',function(e){box=e.detail;req()});
+new MutationObserver(req).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',req);
+if(document.fonts)document.fonts.ready.then(req);
+draw();
 })();
 </script>
 <div class="page" style="background-color: var(--bg); color: var(--fg); padding: 96px 24px; box-sizing: border-box; overflow-x: clip">
@@ -235,9 +299,10 @@ function move(px,py){
   if(sy){dy+=sy.d;box.t+=sy.d;box.b+=sy.d}
   st.cur={x:st.o0.x+dx,y:st.o0.y+dy};setT(st.el,st.cur.x,st.cur.y);
   drawGuides(box,sx,sy);
+  dispatchEvent(new CustomEvent('movebox',{detail:box}));
 }
 function drop(cancel){
-  var el=st.el;clearGuides();
+  var el=st.el;clearGuides();dispatchEvent(new CustomEvent('movebox',{detail:null}));
   if(st.lifted){
     var to=cancel||!st.cur?st.o0:st.cur;off.set(el,to);
     if(!reduce)el.classList.add('is-dropping');
